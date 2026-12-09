@@ -34,13 +34,11 @@ function startDateFor_(now, nowMin, m) {
 function buildMessage_(now, nowMin, m) {
   const start = startDateFor_(now, nowMin, m);
   const end = new Date(start.getTime() + (toMin_(m.end) - toMin_(m.start)) * 60000);
-  const local = d => Utilities.formatDate(d, LOCAL_TZ, 'HH:mm');
-  const ny = d => Utilities.formatDate(d, NY_TZ, 'HH:mm');
+  const local = d => Utilities.formatDate(d, LOCAL_TZ, 'hh:mm a'); // e.g. 04:03 PM
   const day = Utilities.formatDate(start, LOCAL_TZ, 'EEE');
   const lead = LEAD_MINUTES ? ` (in ${LEAD_MINUTES} min)` : '';
   return `⏰ <b>ICT Macro: ${m.name}</b>${lead}\n` +
-         `🕐 ${day} ${local(start)} – ${local(end)} (GMT+7)\n` +
-         `🗽 ${ny(start)} – ${ny(end)} New York`;
+         `🕐 ${day} ${local(start)} – ${local(end)} (GMT+7)`;
 }
 
 function sendTelegram_(text) {
@@ -98,7 +96,7 @@ function previewSchedule() {
   const nowMin = toMin_(Utilities.formatDate(now, NY_TZ, 'HH:mm'));
   MACROS.forEach(m => {
     const s = startDateFor_(now, nowMin, m);
-    console.log(Utilities.formatDate(s, LOCAL_TZ, 'EEE dd MMM HH:mm') + ' GMT+7  ' + m.name);
+    console.log(Utilities.formatDate(s, LOCAL_TZ, 'EEE dd MMM hh:mm a') + ' GMT+7  ' + m.name);
   });
 }
 
